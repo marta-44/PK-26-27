@@ -27,7 +27,28 @@ enum class warunek {
 };
 
 void wypisz_warunkowo(int *tab, int n, warunek w){
-
+    
+    for(int j=0; j<n; j++){
+        
+        switch(w){
+            case warunek::parzysta:
+                if(tab[j]%2==0)
+                cout << tab[j] << " ";
+                break;
+            case warunek::nieparzysta:
+                if(tab[j]%2==1)
+                cout << tab[j] << " ";
+                break;
+            case warunek::dodatnia:
+                if(tab[j]>0)
+                cout <<tab[j] <<" ";
+                break;
+            case warunek::ujemna:
+                if(tab[j]<0)
+                cout <<tab[j] <<" ";
+                break;   
+        }
+    }
 }
 
 int main (){
@@ -42,8 +63,19 @@ int main (){
     srand(ziarno);
     int *tab = new int [n];
     tab = stworz_tablice (n, zakres);
+    
+    wypisz(tab, n);
+    cout <<endl <<"Parzyste: ";
+    wypisz_warunkowo(tab, n, warunek::parzysta);
 
-    wypisz (tab, n);
+    cout << endl << "Nieparzyste: ";
+    wypisz_warunkowo(tab,n, warunek::nieparzysta);
+
+    cout <<endl <<"Dodatnie: ";
+    wypisz_warunkowo(tab,n, warunek::dodatnia);
+
+    cout << endl <<"Ujemne: ";
+    wypisz_warunkowo(tab, n, warunek::ujemna);
 
     return 0;
 }
