@@ -45,6 +45,32 @@ int ileparzystych (int *tab, int n){
     return  ile;
 }
 
+enum class warunek {
+    parzysta,
+    nieparzysta,
+    dodatnia,
+    ujemna
+};
+
+void wypisz_warunkowo (int *tab, int n, warunek w){
+    for(int i=0; i<n; i++){
+    switch (w){
+        case warunek::parzysta:
+        if(tab[i]%2==0) cout << tab[i] << " ";
+        break;
+        case warunek::nieparzysta:
+        if(tab[i]%2!=0) cout << tab[i] << " ";
+        break;
+        case warunek::dodatnia:
+        if(tab[i]>0) cout << tab[i] << " ";
+        break;
+        case warunek::ujemna:
+        if(tab[i] < 0) cout << tab[i] << " ";
+        break;
+        
+    }}
+}
+
 int main (){
 
     int ziarno, n, zakres;
@@ -67,6 +93,18 @@ int main (){
     cout << endl << "srednia: " << setprecision(2) << srednial;
 
     cout << endl << "Ile parzystych: " << ileparzystych(tab, n);
+
+    cout << endl << "Parzyste: ";
+    wypisz_warunkowo(tab, n, warunek::parzysta);
+
+    cout << endl << "Nieparzyste: ";
+    wypisz_warunkowo(tab, n, warunek::nieparzysta);
+
+    cout << endl << "Dodatnie: ";
+    wypisz_warunkowo(tab, n, warunek::dodatnia);
+    
+    cout << endl << "Ujemne: ";
+    wypisz_warunkowo(tab, n, warunek::ujemna);
 
     return 0;
 }

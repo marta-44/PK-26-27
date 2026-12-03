@@ -19,7 +19,7 @@ void palindrom(int n){
 
     int z=(ile-1)/2;
     if(ile%2!=0) z--;
-    for (int i=z; i>=0)
+    //for (int i=z; i>=0)
 }
 
 int main(){
